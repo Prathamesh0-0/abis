@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+}
+const { title, description = 'ABI Infotech Solutions - We build the systems your business runs on.', ogImage, canonicalURL } = Astro.props;
+const site = 'https://abinfotechsolutions.com';
+const pageUrl = canonicalURL ? `${site}${canonicalURL}` : Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | ABI Infotech Solutions</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    {ogImage && <meta property="og:image" content={`${site}${ogImage}`} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={`${site}${ogImage}`} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body class="bg-brand text-primary font-body antialiased">
+    <slot name="header" />
+    <main id="main-content" class="pt-20">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <script is:inline src="/scripts/main.js"></script>
+  </body>
+</html>
