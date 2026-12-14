@@ -1,0 +1,44 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const steps = [
+  { number: '01', title: 'Discovery & Strategy', desc: 'Deep-dive into your business, tech landscape, and goals. We define success metrics upfront.', icon: 'lead' },
+  { number: '02', title: 'Architecture & Planning', desc: 'Senior architects design the solution. Tech stack, infrastructure, team composition — all decided before sprint 1.', icon: 'security' },
+  { number: '03', title: 'Team Assembly', desc: 'Hand-picked senior engineers matched to your stack and culture. 2-week ramp to full productivity.', icon: 'team' },
+  { number: '04', title: 'Iterative Delivery', desc: '2-week sprints, continuous deployment, real-time visibility. You approve every increment.', icon: 'pricing' },
+  { number: '05', title: 'Knowledge Transfer', desc: 'Documentation, runbooks, architecture decision records. Your team owns it when we\'re done.', icon: 'knowledge' },
+  { number: '06', title: 'Ongoing Partnership', desc: 'SRE support, incident response, capacity planning. We stay as long as you need us.', icon: 'partnership' },
+];
+---
+<section class="process section reveal stagger-children" aria-labelledby="process-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-eyebrow">How We Work</span>
+      <h2 id="process-heading" class="h2">A process built for <span class="text-accent">velocity</span></h2>
+    </header>
+
+    <div class="grid grid-cols-3 process-grid">
+      {steps.map((step, i) => (
+        <article class="process-step">
+          <div class="step-number">{step.number}</div>
+          <div class="step-icon" aria-hidden="true"><Icon name={step.icon} width={28} height={28} /></div>
+          <h3 class="h3">{step.title}</h3>
+          <p class="step-desc">{step.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process { padding: var(--space-9) 0; background: var(--brand-700); border-top: 1px solid var(--brand-500); border-bottom: 1px solid var(--brand-500); }
+  .process-grid { margin-top: var(--space-4); }
+  .process-step { text-align: center; padding: var(--space-6) var(--space-4); position: relative; }
+  .process-step::before { content: ''; position: absolute; top: 30px; right: -50%; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); opacity: 0.3; }
+  .process-step:last-child::before { display: none; }
+  .step-number { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: var(--space-3); }
+  .step-icon { display: inline-flex; color: var(--accent-primary); margin-bottom: var(--space-3); }
+  .process-step h3 { margin-bottom: var(--space-2); }
+  .step-desc { color: var(--neutral-300); font-size: 0.9375rem; line-height: 1.6; }
+  @media (max-width: 768px) { .process-step::before { display: none; } }
+</style>
