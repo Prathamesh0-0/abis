@@ -1,0 +1,56 @@
+:root {
+  /* Brand - Dark mode default */
+  --brand-900: #0A0F1A;
+  --brand-700: #141E3A;
+  --brand-500: #1E3A5F;
+
+  /* Accents */
+  --accent-primary: #00D4AA;
+  --accent-secondary: #FF6B35;
+  --accent-tertiary: #FFD600;
+
+  /* Neutrals */
+  --neutral-100: #F8FAFC;
+  --neutral-300: #94A3B8;
+  --neutral-500: #64748B;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  /* Container */
+  --container-max: 1280px;
+  --container-gutter: 24px;
+  --container-gutter-mobile: 16px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Light mode (optional, for future) */
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    --brand-900: #F8FAFC;
+    --brand-700: #F1F5F9;
+    --brand-500: #E2E8F0;
+    --neutral-100: #0A0F1A;
+    --neutral-300: #475569;
+    --neutral-500: #64748B;
+  }
+}
