@@ -3,28 +3,31 @@ function initCounters() {
   const counters = document.querySelectorAll('.counter[data-target]');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        if (prefersReduced) {
-          el.textContent = target.toLocaleString();
-        } else {
-          gsap.to(el, {
-            textContent: target,
-            duration: 1.5,
-            ease: 'power2.out',
-            snap: { textContent: 1 },
-            onUpdate: function() {
-              el.textContent = Math.round(el.textContent).toLocaleString();
-            }
-          });
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          if (prefersReduced) {
+            el.textContent = target.toLocaleString();
+          } else {
+            gsap.to(el, {
+              textContent: target,
+              duration: 1.5,
+              ease: 'power2.out',
+              snap: { textContent: 1 },
+              onUpdate: function () {
+                el.textContent = Math.round(el.textContent).toLocaleString();
+              },
+            });
+          }
+          observer.unobserve(el);
         }
-        observer.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
+      });
+    },
+    { threshold: 0.5 }
+  );
 
   counters.forEach(c => observer.observe(c));
 }
@@ -40,7 +43,8 @@ function initScrollReveals() {
   }
 
   gsap.utils.toArray('.reveal').forEach(trigger => {
-    gsap.fromTo(trigger,
+    gsap.fromTo(
+      trigger,
       { y: 30, opacity: 0 },
       {
         y: 0,
@@ -60,7 +64,8 @@ function initScrollReveals() {
 
   gsap.utils.toArray('.stagger-children').forEach(trigger => {
     const children = trigger.children;
-    gsap.fromTo(children,
+    gsap.fromTo(
+      children,
       { y: 24, opacity: 0 },
       {
         y: 0,

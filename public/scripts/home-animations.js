@@ -93,28 +93,31 @@ function initCounters() {
   const counters = document.querySelectorAll('.counter[data-target]');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        if (prefersReduced) {
-          el.textContent = target.toLocaleString();
-        } else {
-          gsap.to(el, {
-            textContent: target,
-            duration: 1.5,
-            ease: 'power2.out',
-            snap: { textContent: 1 },
-            onUpdate: function() {
-              el.textContent = Math.round(el.textContent).toLocaleString();
-            }
-          });
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          if (prefersReduced) {
+            el.textContent = target.toLocaleString();
+          } else {
+            gsap.to(el, {
+              textContent: target,
+              duration: 1.5,
+              ease: 'power2.out',
+              snap: { textContent: 1 },
+              onUpdate: function () {
+                el.textContent = Math.round(el.textContent).toLocaleString();
+              },
+            });
+          }
+          observer.unobserve(el);
         }
-        observer.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
+      });
+    },
+    { threshold: 0.5 }
+  );
 
   counters.forEach(c => observer.observe(c));
 }
@@ -134,7 +137,11 @@ function initPageLoadTimeline() {
     .from('.hero-description', { y: 30, opacity: 0, duration: 0.6 }, '-=0.4')
     .from('.hero-ctas > *', { y: 30, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.3')
     .from('.hero-metrics .metric', { y: 30, opacity: 0, duration: 0.5, stagger: 0.08 }, '-=0.2')
-    .from('.network-canvas', { scale: 0.9, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.5)' }, '-=0.8');
+    .from(
+      '.network-canvas',
+      { scale: 0.9, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.5)' },
+      '-=0.8'
+    );
 
   // Trigger counters after hero animations
   tl.call(initCounters);

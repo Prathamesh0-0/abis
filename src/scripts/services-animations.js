@@ -9,7 +9,8 @@ function initScrollReveals() {
   }
 
   gsap.utils.toArray('.reveal').forEach(trigger => {
-    gsap.fromTo(trigger,
+    gsap.fromTo(
+      trigger,
       { y: 30, opacity: 0 },
       {
         y: 0,
@@ -29,7 +30,8 @@ function initScrollReveals() {
 
   gsap.utils.toArray('.stagger-children').forEach(trigger => {
     const children = trigger.children;
-    gsap.fromTo(children,
+    gsap.fromTo(
+      children,
       { y: 24, opacity: 0 },
       {
         y: 0,

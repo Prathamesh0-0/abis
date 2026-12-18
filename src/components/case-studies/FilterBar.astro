@@ -1,0 +1,116 @@
+---
+const categories = [
+  { id: 'all', label: 'All' },
+  { id: 'software', label: 'Custom Software' },
+  { id: 'cloud', label: 'Cloud & DevOps' },
+  { id: 'staffing', label: 'Staffing' },
+  { id: 'modernization', label: 'Modernization' },
+];
+---
+
+<section class="filter-bar reveal" aria-labelledby="filter-heading">
+  <div class="container">
+    <div class="filter-inner">
+      <h2 id="filter-heading" class="visually-hidden">Filter case studies by category</h2>
+      <div class="filter-chips" role="group" aria-label="Case study categories">
+        {
+          categories.map((cat, i) => (
+            <button
+              class={`filter-chip ${i === 0 ? 'is-active' : ''}`}
+              data-filter={cat.id}
+              role="tab"
+              aria-selected={i === 0}
+              aria-controls="case-studies-grid"
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .filter-bar {
+    padding: var(--space-4) 0 var(--space-6);
+  }
+  .filter-inner {
+    display: flex;
+    justify-content: center;
+  }
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .filter-chip {
+    padding: 10px 20px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--neutral-300);
+    background: var(--brand-700);
+    border: 1px solid var(--brand-500);
+    border-radius: 100px;
+    cursor: pointer;
+    transition:
+      color var(--duration-fast),
+      border-color var(--duration-fast),
+      background-color var(--duration-fast),
+      transform var(--duration-fast);
+  }
+  .filter-chip:hover:not(.is-active) {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: translateY(-2px);
+  }
+  .filter-chip:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+  .filter-chip.is-active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--brand-900);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filter-chip {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Filter logic
+  const chips = document.querySelectorAll('.filter-chip');
+  const cards = document.querySelectorAll('[data-case-category]');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter;
+
+      // Update active state
+      chips.forEach(c => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-selected', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-selected', 'true');
+
+      // Filter cards
+      cards.forEach(card => {
+        const categories = card.dataset.caseCategory?.split(' ') || [];
+        const matches = filter === 'all' || categories.includes(filter);
+
+        if (matches) {
+          card.hidden = false;
+          card.style.display = '';
+        } else {
+          card.hidden = true;
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

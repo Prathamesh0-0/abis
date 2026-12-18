@@ -8,25 +8,65 @@ const clients = [
   { name: 'Core Banking Group', logo: 'CBG' },
 ];
 ---
+
 <section class="trust-bar" aria-label="Trusted by industry leaders">
   <div class="container">
     <p class="trust-label">Trusted by industry leaders</p>
     <div class="trust-logos" role="list">
-      {clients.map(client => (
-        <div class="trust-logo" role="listitem" aria-label={client.name}>
-          <span class="logo-text">{client.logo}</span>
-        </div>
-      ))}
+      {
+        clients.map(client => (
+          <div class="trust-logo" role="listitem" aria-label={client.name}>
+            <span class="logo-text">{client.logo}</span>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
 
 <style>
-  .trust-bar { padding: var(--space-6) 0; border-top: 1px solid var(--brand-500); border-bottom: 1px solid var(--brand-500); }
-  .trust-label { text-align: center; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--neutral-500); margin-bottom: var(--space-5); }
-  .trust-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-8); opacity: 0.5; transition: opacity var(--duration-base); }
-  .trust-logos:hover { opacity: 1; }
-  .trust-logo { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--neutral-500); transition: color var(--duration-base); }
-  .trust-logo:hover { color: var(--accent-primary); }
-  @media (max-width: 640px) { .trust-logos { gap: var(--space-5); } .trust-logo { font-size: 1rem; } }
+  .trust-bar {
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--brand-500);
+    border-bottom: 1px solid var(--brand-500);
+  }
+  .trust-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--neutral-500);
+    margin-bottom: var(--space-5);
+  }
+  .trust-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-8);
+    opacity: 0.5;
+    transition: opacity var(--duration-base);
+  }
+  .trust-logos:hover {
+    opacity: 1;
+  }
+  .trust-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--neutral-500);
+    transition: color var(--duration-base);
+  }
+  .trust-logo:hover {
+    color: var(--accent-primary);
+  }
+  @media (max-width: 640px) {
+    .trust-logos {
+      gap: var(--space-5);
+    }
+    .trust-logo {
+      font-size: 1rem;
+    }
+  }
 </style>

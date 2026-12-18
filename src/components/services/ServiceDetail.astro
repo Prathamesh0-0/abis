@@ -14,7 +14,12 @@ interface Props {
 }
 const { id, name, description, icon, outcomes, deliverables, tech, ctaText, ctaLink } = Astro.props;
 ---
-<section id={id} class="service-detail section reveal stagger-children" aria-labelledby={`${id}-heading`}>
+
+<section
+  id={id}
+  class="service-detail section reveal stagger-children"
+  aria-labelledby={`${id}-heading`}
+>
   <div class="container">
     <div class="service-detail-grid">
       <div class="service-detail-content">
@@ -24,7 +29,14 @@ const { id, name, description, icon, outcomes, deliverables, tech, ctaText, ctaL
         <div class="service-outcomes">
           <h3 class="h3">What you get</h3>
           <ul role="list">
-            {outcomes.map(outcome => <li><span class="outcome-dot" aria-hidden="true"></span>{outcome}</li>)}
+            {
+              outcomes.map(outcome => (
+                <li>
+                  <span class="outcome-dot" aria-hidden="true" />
+                  {outcome}
+                </li>
+              ))
+            }
           </ul>
         </div>
 
@@ -53,22 +65,106 @@ const { id, name, description, icon, outcomes, deliverables, tech, ctaText, ctaL
 </section>
 
 <style>
-  .service-detail { padding: var(--space-9) 0; }
-  .service-detail:nth-child(even) { background: var(--brand-700); border-top: 1px solid var(--brand-500); border-bottom: 1px solid var(--brand-500); }
-  .service-detail-grid { display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 1024px) { .service-detail-grid { grid-template-columns: 1fr 1fr; } }
-  .service-detail:nth-child(even) .service-detail-grid { grid-template-columns: 1fr 1fr; }
-  .service-badge { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-secondary); margin-bottom: var(--space-3); }
-  .service-detail-content h2 { margin-bottom: var(--space-6); }
-  .service-outcomes, .service-deliverables, .service-tech { margin-bottom: var(--space-6); }
-  .service-outcomes h3, .service-deliverables h3, .service-tech h3 { margin-bottom: var(--space-3); }
-  .service-outcomes ul { list-style: none; }
-  .service-outcomes li { display: flex; align-items: flex-start; gap: var(--space-2); padding: 6px 0; color: var(--neutral-300); }
-  .outcome-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-primary); margin-top: 6px; flex-shrink: 0; }
-  .service-deliverables ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
-  @media (max-width: 640px) { .service-deliverables ul { grid-template-columns: 1fr; } }
-  .service-deliverables li { padding: var(--space-3) var(--space-4); background: var(--brand-900); border: 1px solid var(--brand-500); border-radius: 8px; font-size: 0.9375rem; color: var(--neutral-300); }
-  .tech-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .tech-tag { font-size: 0.75rem; font-weight: 500; padding: 6px 12px; background: var(--brand-900); border: 1px solid var(--brand-500); border-radius: 6px; color: var(--neutral-300); }
-  .service-illustration { aspect-ratio: 1; background: linear-gradient(135deg, rgba(0,212,170,0.05), rgba(255,107,53,0.05)); border: 1px solid var(--brand-500); border-radius: 16px; position: relative; overflow: hidden; }
+  .service-detail {
+    padding: var(--space-9) 0;
+  }
+  .service-detail:nth-child(even) {
+    background: var(--brand-700);
+    border-top: 1px solid var(--brand-500);
+    border-bottom: 1px solid var(--brand-500);
+  }
+  .service-detail-grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .service-detail-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .service-detail:nth-child(even) .service-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .service-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-secondary);
+    margin-bottom: var(--space-3);
+  }
+  .service-detail-content h2 {
+    margin-bottom: var(--space-6);
+  }
+  .service-outcomes,
+  .service-deliverables,
+  .service-tech {
+    margin-bottom: var(--space-6);
+  }
+  .service-outcomes h3,
+  .service-deliverables h3,
+  .service-tech h3 {
+    margin-bottom: var(--space-3);
+  }
+  .service-outcomes ul {
+    list-style: none;
+  }
+  .service-outcomes li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: 6px 0;
+    color: var(--neutral-300);
+  }
+  .outcome-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .service-deliverables ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+  @media (max-width: 640px) {
+    .service-deliverables ul {
+      grid-template-columns: 1fr;
+    }
+  }
+  .service-deliverables li {
+    padding: var(--space-3) var(--space-4);
+    background: var(--brand-900);
+    border: 1px solid var(--brand-500);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    color: var(--neutral-300);
+  }
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tech-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    background: var(--brand-900);
+    border: 1px solid var(--brand-500);
+    border-radius: 6px;
+    color: var(--neutral-300);
+  }
+  .service-illustration {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(0, 212, 170, 0.05), rgba(255, 107, 53, 0.05));
+    border: 1px solid var(--brand-500);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
 </style>

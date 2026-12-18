@@ -52,21 +52,21 @@ The redesign must serve a mixed audience: enterprise decision-makers, startup fo
 
 ### Technical Approach
 
-| Option | Pros | Cons | Verdict |
-|--------|------|------|---------|
-| **Astro + Tailwind + GSAP** | Static-first, island arch, best SEO/perf, industry standard for marketing sites, GSAP for premium motion | Learning curve if new to Astro | ✅ **Chosen** |
-| Next.js + Tailwind + Framer Motion | Full React ecosystem, future app features | Heavier, overkill for content site, client-side hydration by default | Rejected |
-| Vanilla JS + Vite + Custom CSS | Zero overhead, total control | More dev time, no component model, harder to maintain | Rejected |
-| React + Vite SPA + GSAP | App-like transitions | SEO challenges, heavier, over-engineered | Rejected |
+| Option                             | Pros                                                                                                     | Cons                                                                 | Verdict       |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------- |
+| **Astro + Tailwind + GSAP**        | Static-first, island arch, best SEO/perf, industry standard for marketing sites, GSAP for premium motion | Learning curve if new to Astro                                       | ✅ **Chosen** |
+| Next.js + Tailwind + Framer Motion | Full React ecosystem, future app features                                                                | Heavier, overkill for content site, client-side hydration by default | Rejected      |
+| Vanilla JS + Vite + Custom CSS     | Zero overhead, total control                                                                             | More dev time, no component model, harder to maintain                | Rejected      |
+| React + Vite SPA + GSAP            | App-like transitions                                                                                     | SEO challenges, heavier, over-engineered                             | Rejected      |
 
 ### Visual Direction
 
-| Option | Pros | Cons | Verdict |
-|--------|------|------|---------|
-| **Bold / Differentiated Brand Statement** | Ownable identity, memorable, stands out in category | Requires strong design POV, risk of polarizing | ✅ **Chosen** |
-| Technical Precision / Systems | Credible, engineer-friendly | Can feel cold, many competitors do this | Rejected |
-| Human-Centered / Partnership | Approachable, trust-building | Hard to differentiate, photography dependent | Rejected |
-| Minimal / Content-First Authority | Premium, confident | Risk of feeling sterile without strong type system | Rejected |
+| Option                                    | Pros                                                | Cons                                               | Verdict       |
+| ----------------------------------------- | --------------------------------------------------- | -------------------------------------------------- | ------------- |
+| **Bold / Differentiated Brand Statement** | Ownable identity, memorable, stands out in category | Requires strong design POV, risk of polarizing     | ✅ **Chosen** |
+| Technical Precision / Systems             | Credible, engineer-friendly                         | Can feel cold, many competitors do this            | Rejected      |
+| Human-Centered / Partnership              | Approachable, trust-building                        | Hard to differentiate, photography dependent       | Rejected      |
+| Minimal / Content-First Authority         | Premium, confident                                  | Risk of feeling sterile without strong type system | Rejected      |
 
 ---
 
@@ -93,6 +93,7 @@ ABI solves complex technical problems for companies that can't afford to get it 
 ```
 
 **Usage Rules**:
+
 - Dark mode default (--brand-900 background) — IT buyers expect it
 - Accent-primary (#00D4AA) for primary CTAs, active states, key data points
 - Accent-secondary (#FF6B35) for secondary CTAs, hover states, "deploy" actions
@@ -101,13 +102,14 @@ ABI solves complex technical problems for companies that can't afford to get it 
 
 ### Typography
 
-| Role | Font | Why |
-|------|------|-----|
-| **Display/Headlines** | **Space Grotesk** (Variable: 400-700) | Technical but distinctive, geometric precision, excellent at large sizes |
-| **UI/Body** | **DM Sans** (Variable: 400-600) | Clean, highly readable, neutral but not generic, pairs well with Space Grotesk |
-| **Code/Technical** | **JetBrains Mono** (Variable: 400-500) | Developer credibility, terminal authenticity |
+| Role                  | Font                                   | Why                                                                            |
+| --------------------- | -------------------------------------- | ------------------------------------------------------------------------------ |
+| **Display/Headlines** | **Space Grotesk** (Variable: 400-700)  | Technical but distinctive, geometric precision, excellent at large sizes       |
+| **UI/Body**           | **DM Sans** (Variable: 400-600)        | Clean, highly readable, neutral but not generic, pairs well with Space Grotesk |
+| **Code/Technical**    | **JetBrains Mono** (Variable: 400-500) | Developer credibility, terminal authenticity                                   |
 
 **Type Scale** (clamp-based, fluid):
+
 - Display XL: clamp(3.5rem, 8vw, 6rem) / 1.05 leading / -0.02em tracking
 - Display LG: clamp(2.5rem, 5vw, 4rem) / 1.1 leading
 - H1: clamp(2rem, 4vw, 3rem) / 1.2 leading
@@ -121,6 +123,7 @@ ABI solves complex technical problems for companies that can't afford to get it 
 ### Layout Concept
 
 **Grid System**: 12-column fluid grid, max-width 1280px, 24px gutters desktop / 16px mobile
+
 - **Alignment**: Left-aligned by default (technical, scannable), centered only for hero statements
 - **Rhythm**: 8px base unit, vertical spacing scale: 4, 8, 16, 24, 32, 48, 64, 96, 128px
 - **Sections**: Generous padding (96px desktop / 64px mobile) — content breathes

@@ -26,7 +26,10 @@ export default {
         mono: ['var(--font-mono)'],
       },
       fontSize: {
-        'display-xl': ['clamp(3.5rem, 8vw, 6rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        'display-xl': [
+          'clamp(3.5rem, 8vw, 6rem)',
+          { lineHeight: '1.05', letterSpacing: '-0.02em' },
+        ],
         'display-lg': ['clamp(2.5rem, 5vw, 4rem)', { lineHeight: '1.1' }],
         h1: ['clamp(2rem, 4vw, 3rem)', { lineHeight: '1.2' }],
         h2: ['clamp(1.5rem, 3vw, 2.25rem)', { lineHeight: '1.3' }],
@@ -34,7 +37,10 @@ export default {
         'body-lg': ['1.125rem', { lineHeight: '1.7' }],
         body: ['1rem', { lineHeight: '1.7' }],
         'body-sm': ['0.875rem', { lineHeight: '1.6' }],
-        caption: ['0.75rem', { lineHeight: '1.5', letterSpacing: '0.05em', textTransform: 'uppercase' }],
+        caption: [
+          '0.75rem',
+          { lineHeight: '1.5', letterSpacing: '0.05em', textTransform: 'uppercase' },
+        ],
       },
       spacing: {
         'space-4': '4px',
@@ -48,7 +54,7 @@ export default {
         'space-128': '128px',
       },
       maxWidth: {
-        'container': '1280px',
+        container: '1280px',
       },
     },
   },

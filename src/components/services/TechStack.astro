@@ -2,43 +2,112 @@
 const categories = [
   { name: 'Languages', items: ['TypeScript', 'Go', 'Python', 'Rust', 'Java', 'C#'] },
   { name: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Vue', 'Svelte', 'Tailwind'] },
-  { name: 'Backend', items: ['Node.js', 'Go', 'Python/FastAPI', 'Java/Spring', '.NET', 'GraphQL', 'gRPC'] },
-  { name: 'Cloud & Infra', items: ['AWS', 'GCP', 'Azure', 'Kubernetes', 'Terraform', 'Helm', 'ArgoCD'] },
-  { name: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'ClickHouse', 'Kafka', 'Elasticsearch'] },
-  { name: 'Observability', items: ['Datadog', 'Grafana', 'Prometheus', 'OpenTelemetry', 'Jaeger', 'PagerDuty'] },
+  {
+    name: 'Backend',
+    items: ['Node.js', 'Go', 'Python/FastAPI', 'Java/Spring', '.NET', 'GraphQL', 'gRPC'],
+  },
+  {
+    name: 'Cloud & Infra',
+    items: ['AWS', 'GCP', 'Azure', 'Kubernetes', 'Terraform', 'Helm', 'ArgoCD'],
+  },
+  {
+    name: 'Data',
+    items: ['PostgreSQL', 'MongoDB', 'Redis', 'ClickHouse', 'Kafka', 'Elasticsearch'],
+  },
+  {
+    name: 'Observability',
+    items: ['Datadog', 'Grafana', 'Prometheus', 'OpenTelemetry', 'Jaeger', 'PagerDuty'],
+  },
   { name: 'Security', items: ['OAuth2/OIDC', 'mTLS', 'Vault', 'OPA', 'Falco', 'Trivy'] },
-  { name: 'CI/CD', items: ['GitHub Actions', 'GitLab CI', 'Jenkins', 'Argo', 'Flux', 'Semantic Release'] },
+  {
+    name: 'CI/CD',
+    items: ['GitHub Actions', 'GitLab CI', 'Jenkins', 'Argo', 'Flux', 'Semantic Release'],
+  },
 ];
 ---
+
 <section class="tech-stack section reveal stagger-children" aria-labelledby="tech-heading">
   <div class="container">
     <header class="section-header">
       <span class="section-eyebrow">Technology</span>
       <h2 id="tech-heading" class="h2">Our <span class="text-accent">toolkit</span></h2>
-      <p class="section-description">We choose proven, maintainable stacks. Innovation happens in the solution, not the toolchain.</p>
+      <p class="section-description">
+        We choose proven, maintainable stacks. Innovation happens in the solution, not the
+        toolchain.
+      </p>
     </header>
 
     <div class="tech-grid">
-      {categories.map((cat, i) => (
-        <div class="tech-category">
-          <h3 class="tech-category-title">{cat.name}</h3>
-          <ul class="tech-list" role="list">
-            {cat.items.map(item => <li>{item}</li>)}
-          </ul>
-        </div>
-      ))}
+      {
+        categories.map((cat, i) => (
+          <div class="tech-category">
+            <h3 class="tech-category-title">{cat.name}</h3>
+            <ul class="tech-list" role="list">
+              {cat.items.map(item => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
 
 <style>
-  .tech-stack { padding: var(--space-9) 0; }
-  .section-description { text-align: center; color: var(--neutral-300); max-width: 640px; margin: var(--space-3) auto 0; }
-  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
-  .tech-category { background: var(--brand-700); border: 1px solid var(--brand-500); border-radius: 16px; padding: var(--space-6); transition: border-color var(--duration-base); }
-  .tech-category:hover { border-color: var(--accent-primary); }
-  .tech-category-title { font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-secondary); margin-bottom: var(--space-4); }
-  .tech-list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .tech-list li { font-size: 0.875rem; color: var(--neutral-300); padding: 6px 12px; background: var(--brand-900); border: 1px solid var(--brand-500); border-radius: 6px; transition: border-color var(--duration-fast), color var(--duration-fast); }
-  .tech-list li:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+  .tech-stack {
+    padding: var(--space-9) 0;
+  }
+  .section-description {
+    text-align: center;
+    color: var(--neutral-300);
+    max-width: 640px;
+    margin: var(--space-3) auto 0;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+  .tech-category {
+    background: var(--brand-700);
+    border: 1px solid var(--brand-500);
+    border-radius: 16px;
+    padding: var(--space-6);
+    transition: border-color var(--duration-base);
+  }
+  .tech-category:hover {
+    border-color: var(--accent-primary);
+  }
+  .tech-category-title {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-secondary);
+    margin-bottom: var(--space-4);
+  }
+  .tech-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tech-list li {
+    font-size: 0.875rem;
+    color: var(--neutral-300);
+    padding: 6px 12px;
+    background: var(--brand-900);
+    border: 1px solid var(--brand-500);
+    border-radius: 6px;
+    transition:
+      border-color var(--duration-fast),
+      color var(--duration-fast);
+  }
+  .tech-list li:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
 </style>

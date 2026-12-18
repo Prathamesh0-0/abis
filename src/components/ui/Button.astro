@@ -9,21 +9,36 @@ interface Props {
   disabled?: boolean;
   'data-magnetic'?: boolean;
 }
-const { variant = 'primary', size = 'md', href, type = 'button', class: className = '', children, disabled = false, 'data-magnetic': magnetic = false, ...attrs } = Astro.props;
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  class: className = '',
+  children,
+  disabled = false,
+  'data-magnetic': magnetic = false,
+  ...attrs
+} = Astro.props;
 
 const baseClasses = 'btn';
 const variantClasses = `btn-${variant}`;
-const sizeClasses = size === 'sm' ? 'px-4 py-2 text-sm' : size === 'lg' ? 'px-8 py-4 text-base' : '';
+const sizeClasses =
+  size === 'sm' ? 'px-4 py-2 text-sm' : size === 'lg' ? 'px-8 py-4 text-base' : '';
 const magneticClass = magnetic ? 'magnetic' : '';
-const classList = [baseClasses, variantClasses, sizeClasses, magneticClass, className].filter(Boolean).join(' ');
+const classList = [baseClasses, variantClasses, sizeClasses, magneticClass, className]
+  .filter(Boolean)
+  .join(' ');
 ---
 
-{href ? (
-  <a href={href} class={classList} {...attrs}>
-    <slot>{children}</slot>
-  </a>
-) : (
-  <button type={type} class={classList} disabled={disabled} {...attrs}>
-    <slot>{children}</slot>
-  </button>
-)}
+{
+  href ? (
+    <a href={href} class={classList} {...attrs}>
+      <slot>{children}</slot>
+    </a>
+  ) : (
+    <button type={type} class={classList} disabled={disabled} {...attrs}>
+      <slot>{children}</slot>
+    </button>
+  )
+}

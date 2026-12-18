@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import ContactHero from '../components/contact/Hero.astro';
+import ContactForm from '../components/contact/Form.astro';
+import ContactInfo from '../components/contact/Info.astro';
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Start a conversation with ABI Infotech Solutions. Custom software, cloud infrastructure, and elite engineering teams — let's discuss your project."
+>
+  <Header slot="header" />
+  <ContactHero />
+  <ContactForm />
+  <ContactInfo />
+  <Footer slot="footer" />
+</BaseLayout>
+
+<script is:inline src="/scripts/contact-animations.js"></script>
+<script is:inline src="/scripts/contact-form.js"></script>
