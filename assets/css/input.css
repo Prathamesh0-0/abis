@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: #0E1116;
+  }
+
+  body {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .hp-field {
+    display: none !important;
+  }
+
+  /* Subtle scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Fluid editorial scale helpers (no inline style attributes) */
+  .hero-display {
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .error-code {
+    font-size: clamp(5.5rem, 11vw, 9.5rem);
+  }
+
+  .error-display {
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .redirect-body {
+    background: #0E1116;
+    color: #F3F4F6;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 2rem;
+  }
+
+  .redirect-link {
+    color: #5EEAD4;
+  }
+
+  /* Glide-over + Vortex-blur button animations */
+  .btn-motion {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-motion::before {
+    content: "";
+    position: absolute;
+    inset: -140%;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(12px);
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(94, 234, 212, 0.42) 65deg,
+      transparent 130deg,
+      rgba(15, 118, 110, 0.36) 200deg,
+      transparent 270deg,
+      rgba(255, 255, 255, 0.32) 320deg,
+      transparent 360deg
+    );
+    transform: scale(0.75) rotate(0deg);
+    transition:
+      opacity 280ms ease,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-motion::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.42) 48%,
+      rgba(94, 234, 212, 0.28) 55%,
+      transparent 78%
+    );
+    transform: translateX(-135%);
+    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-motion:hover,
+  .btn-motion:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .btn-motion:hover::before,
+  .btn-motion:focus-visible::before {
+    opacity: 1;
+    transform: scale(1.05) rotate(180deg);
+    animation: btn-vortex-spin 2.8s linear infinite;
+  }
+
+  .btn-motion:hover::after,
+  .btn-motion:focus-visible::after {
+    transform: translateX(135%);
+  }
+
+  .btn-motion:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-on-white::before {
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(15, 118, 110, 0.36) 70deg,
+      transparent 140deg,
+      rgba(17, 19, 24, 0.20) 220deg,
+      transparent 290deg,
+      rgba(94, 234, 212, 0.32) 340deg,
+      transparent 360deg
+    );
+  }
+
+  .btn-on-white::after {
+    background: linear-gradient(
+      112deg,
+      transparent 20%,
+      rgba(17, 19, 24, 0.12) 46%,
+      rgba(15, 118, 110, 0.22) 54%,
+      transparent 78%
+    );
+  }
+
+  .btn-motion .arrow,
+  .link-motion .arrow {
+    display: inline-block;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-motion:hover .arrow,
+  .link-motion:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .arrow-back {
+    display: inline-block;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-motion:hover .arrow-back {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes btn-vortex-spin {
+  from {
+    transform: scale(1.05) rotate(180deg);
+  }
+  to {
+    transform: scale(1.05) rotate(540deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-motion,
+  .btn-motion::before,
+  .btn-motion::after,
+  .btn-motion .arrow,
+  .link-motion .arrow,
+  .arrow-back {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

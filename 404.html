@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | AB Infotech Solutions Pvt Ltd</title>
+  <meta name="robots" content="noindex, follow">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="bg-[#0E1116] text-[#F3F4F6] antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation: Exact shared shell (3 links + 1 button) -->
+    <header class="sticky top-0 z-30 bg-[#0E1116] border-b border-[#2A313D]">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+        <a href="/screens/home-desktop/Homepage.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <img
+            src="/images/abis_logo_mark.png"
+            alt="AB Infotech Solutions"
+            class="h-7 md:h-8 w-auto object-contain block"
+          />
+          <span class="text-base font-bold text-[#F3F4F6]">AB Infotech Solutions</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="/screens/services-desktop/Services.html" class="text-sm font-bold text-[#9CA3AF] hover:text-[#F3F4F6] transition-colors">Services</a>
+          <a href="/screens/internships-desktop/Internships.html" class="text-sm font-bold text-[#9CA3AF] hover:text-[#F3F4F6] transition-colors">Internships</a>
+          <a href="/screens/mou-desktop/CollegeMOUs.html" class="text-sm font-bold text-[#9CA3AF] hover:text-[#F3F4F6] transition-colors">College MOUs</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/screens/contact-desktop/Contact.html"
+            class="btn-motion hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded bg-white text-[#111318] text-sm font-bold hover:bg-[#E5E7EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >Get in Touch</a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded border border-[#2A313D] text-[#F3F4F6] hover:bg-[#1A202A]"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-[#2A313D] bg-[#0E1116] px-4 py-4 flex flex-col gap-2">
+        <a href="/screens/services-desktop/Services.html" class="py-2 text-sm font-bold text-[#9CA3AF] hover:text-[#F3F4F6]">Services</a>
+        <a href="/screens/internships-desktop/Internships.html" class="py-2 text-sm font-bold text-[#9CA3AF] hover:text-[#F3F4F6]">Internships</a>
+        <a href="/screens/mou-desktop/CollegeMOUs.html" class="py-2 text-sm font-bold text-[#9CA3AF] hover:text-[#F3F4F6]">College MOUs</a>
+        <a href="/screens/contact-desktop/Contact.html" class="btn-motion mt-2 inline-flex items-center justify-center px-6 py-3 rounded bg-white text-[#111318] text-sm font-bold">Get in Touch</a>
+      </div>
+    </header>
+
+    <!-- Main: Sharp Editorial 404 (works identically on file:// and HTTP/HTTPS) -->
+    <main class="flex-1 flex items-center bg-[#0E1116]">
+      <div class="w-full max-w-[1280px] mx-auto px-4 md:px-8 py-14 md:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+          <!-- Left: Primary Message & CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6 md:gap-7">
+            <h1 class="font-display error-display font-semibold text-[#F3F4F6] text-balance" >
+              We couldn&rsquo;t find that page.
+            </h1>
+
+            <p class="text-lg md:text-xl text-[#9CA3AF] max-w-[52ch] leading-relaxed">
+              The link may have moved or been mistyped. Head back to the homepage or choose a section from the directory.
+            </p>
+
+            <div id="missing-path-wrap" class="hidden w-full max-w-lg border-t border-b border-[#2A313D] py-3.5 flex items-center gap-3">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#9CA3AF] shrink-0">Path</span>
+              <code id="missing-path" class="font-mono text-sm text-[#5EEAD4] truncate"></code>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 pt-2">
+              <a
+                href="/screens/home-desktop/Homepage.html"
+                class="btn-motion inline-flex items-center justify-center gap-2.5 px-7 py-3.5 md:px-8 md:py-4 rounded bg-white text-[#111318] text-[15px] md:text-base font-bold hover:bg-[#E5E7EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>Back to Homepage</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+
+              <button
+                type="button"
+                id="go-back-btn"
+                class="link-motion hidden inline-flex items-center gap-2 text-[15px] md:text-base font-bold text-[#F3F4F6] hover:text-[#5EEAD4] transition-colors underline underline-offset-4"
+              >
+                <span class="arrow-back" aria-hidden="true">&larr;</span>
+                <span>Go back</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Crisp Typographic 404 + Directory -->
+          <div class="lg:col-span-5 flex flex-col gap-6 lg:border-l lg:border-[#2A313D] lg:pl-12">
+            <div class="font-display error-code font-semibold text-[#F3F4F6] tabular-nums leading-none tracking-tight select-none" >
+              404
+            </div>
+
+            <nav aria-label="Helpful links" class="border-t border-[#2A313D] divide-y divide-[#2A313D]">
+              <a href="/screens/services-desktop/Services.html" class="link-motion py-4 flex items-center justify-between text-[#D1D5DB] hover:text-white transition-colors">
+                <span class="text-base font-bold">Engineering Services</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="/screens/internships-desktop/Internships.html" class="link-motion py-4 flex items-center justify-between text-[#D1D5DB] hover:text-white transition-colors">
+                <span class="text-base font-bold">Internships</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="/screens/mou-desktop/CollegeMOUs.html" class="link-motion py-4 flex items-center justify-between text-[#D1D5DB] hover:text-white transition-colors">
+                <span class="text-base font-bold">College MOUs</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="/screens/contact-desktop/Contact.html" class="link-motion py-4 flex items-center justify-between text-[#D1D5DB] hover:text-white transition-colors">
+                <span class="text-base font-bold">Contact our Pune office</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#090B0F] border-t border-[#2A313D]">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-8 py-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <span class="font-mono text-xs text-[#9CA3AF] tabular-nums">
+          ISO 9001:2015 (230422082732QRA) · CIN: U78100PN2023PTC222242 · PAN: AAZCA0487H
+        </span>
+        <span class="text-sm text-[#9CA3AF]">
+          &copy; 2026 AB Infotech Solutions Pvt Ltd. All rights reserved.
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
