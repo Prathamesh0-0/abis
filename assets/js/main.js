@@ -10,8 +10,7 @@
     pathEl &&
     window.location.protocol !== 'file:' &&
     window.location.pathname &&
-    window.location.pathname !== '/404.html' &&
-    window.location.pathname !== '/abis/404.html'
+    window.location.pathname !== '/404.html'
   ) {
     pathEl.textContent = window.location.pathname;
     pathWrap.classList.remove('hidden');

@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build && rm -rf dist && mkdir -p dist && cp -r index.html 404.html robots.txt sitemap.xml assets images screens dist/",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)",

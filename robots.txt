@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prathamesh0-0.github.io/abis/sitemap.xml
+Sitemap: https://abinfotechsolutions.com/sitemap.xml
