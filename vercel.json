@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "buildCommand": "npm run build && rm -rf dist && mkdir -p dist && cp -r index.html services.html internships.html college-mous.html contact.html 404.html robots.txt sitemap.xml assets images dist/",
+  "buildCommand": "npm run build && rm -rf dist && mkdir -p dist && cp -r index.html services.html services industries.html about.html internships.html college-mous.html contact.html 404.html robots.txt sitemap.xml assets images dist/",
   "outputDirectory": "dist",
   "headers": [
     {
