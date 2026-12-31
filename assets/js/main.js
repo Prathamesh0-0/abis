@@ -1,4 +1,4 @@
-/* AB Infotech Solutions — Shared External JavaScript (Strict CSP, zero inline scripts) */
+/* AB Infotech Solutions: Shared External JavaScript (Strict CSP, zero inline scripts) */
 (function () {
   'use strict';
 

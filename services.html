@@ -128,9 +128,9 @@
           <a href="/about" class="nav-item-link">About</a>
         </nav>
 
-        <!-- Right: Solid Blue Contact Us CTA + Mobile Toggle -->
+        <!-- Right: Crisp White Monochrome Contact Us Button + Mobile Toggle -->
         <div class="flex items-center gap-3 shrink-0">
-          <a href="/contact" class="btn-primary hidden lg:inline-flex">Contact Us</a>
+          <a href="/contact" class="btn-primary-dark hidden lg:inline-flex">Contact Us</a>
 
           <button
             type="button"
@@ -158,18 +158,16 @@
         <div class="max-w-[1320px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
           <div class="col-span-4 flex flex-col justify-between gap-6 border-r border-border-dark pr-8">
             <div class="flex flex-col gap-2">
-              <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dark-secondary">Capabilities</span>
               <p class="font-display font-bold text-xl text-white leading-snug">Engineering built for long-term reliability.</p>
               <p class="text-sm text-muted-dark leading-relaxed">Fixed-milestone software, security, cloud, and analytics delivery from our Pune team.</p>
             </div>
-            <a href="/services" class="link-arrow inline-flex items-center gap-2 text-sm font-bold text-white hover:text-dark-secondary transition-colors w-fit">
+            <a href="/services" class="link-arrow inline-flex items-center gap-2 text-sm font-bold text-white hover:text-accent-dark transition-colors w-fit">
               <span>View all services</span>
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
           <div class="col-span-8 grid grid-cols-2 gap-3">
             <a href="/services/web-java-development" class="mega-card group">
-              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-dark-secondary">Application Engineering</span>
               <span class="font-display font-bold text-base text-white flex items-center justify-between gap-2">
                 <span>Web & Java Development</span>
                 <span class="arrow text-muted-dark group-hover:text-white" aria-hidden="true">&rarr;</span>
@@ -177,7 +175,6 @@
               <span class="text-sm text-muted-dark leading-snug">Custom web platforms, Spring Boot microservices, and enterprise APIs.</span>
             </a>
             <a href="/services/cyber-security-vapt" class="mega-card group">
-              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-dark-secondary">Security Assurance</span>
               <span class="font-display font-bold text-base text-white flex items-center justify-between gap-2">
                 <span>Cyber Security & VAPT</span>
                 <span class="arrow text-muted-dark group-hover:text-white" aria-hidden="true">&rarr;</span>
@@ -185,7 +182,6 @@
               <span class="text-sm text-muted-dark leading-snug">Vulnerability assessments, penetration testing, and OWASP posture reviews.</span>
             </a>
             <a href="/services/cloud-computing" class="mega-card group">
-              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-dark-secondary">Cloud & Infrastructure</span>
               <span class="font-display font-bold text-base text-white flex items-center justify-between gap-2">
                 <span>Cloud Computing & Migration</span>
                 <span class="arrow text-muted-dark group-hover:text-white" aria-hidden="true">&rarr;</span>
@@ -193,7 +189,6 @@
               <span class="text-sm text-muted-dark leading-snug">Cloud architecture, zero-downtime migration, and CI/CD automation.</span>
             </a>
             <a href="/services/data-analytics" class="mega-card group">
-              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-dark-secondary">Data Intelligence</span>
               <span class="font-display font-bold text-base text-white flex items-center justify-between gap-2">
                 <span>Data Analytics & BI Reporting</span>
                 <span class="arrow text-muted-dark group-hover:text-white" aria-hidden="true">&rarr;</span>
@@ -205,7 +200,7 @@
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-border-dark bg-[#080A0F] px-5 py-4">
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-border-dark bg-[#090B0F] px-5 py-4">
         <div class="flex flex-col">
           <button
             type="button"
@@ -217,8 +212,8 @@
             <span>Services</span>
             <span class="font-mono text-xs text-muted-dark">+</span>
           </button>
-          <div id="mobile-services-list" class="hidden pl-3 py-2 flex flex-col border-b border-border-dark bg-[#0D1016]">
-            <a href="/services" class="py-2 text-sm font-bold text-dark-secondary">All Services Overview</a>
+          <div id="mobile-services-list" class="hidden pl-3 py-2 flex flex-col border-b border-border-dark bg-obsidian">
+            <a href="/services" class="py-2 text-sm font-bold text-accent-dark">All Services Overview</a>
             <a href="/services/web-java-development" class="py-2 text-sm text-gray-300 hover:text-white">Web & Java Development</a>
             <a href="/services/cyber-security-vapt" class="py-2 text-sm text-gray-300 hover:text-white">Cyber Security & VAPT</a>
             <a href="/services/cloud-computing" class="py-2 text-sm text-gray-300 hover:text-white">Cloud Computing & Migration</a>
@@ -228,23 +223,22 @@
           <a href="/internships" class="py-3.5 text-base font-bold text-white border-b border-border-dark">Internships</a>
           <a href="/about" class="py-3.5 text-base font-bold text-white border-b border-border-dark">About</a>
           <a href="/college-mous" class="py-3.5 text-base font-bold text-gray-300 border-b border-border-dark">College MOUs</a>
-          <a href="/contact" class="btn-primary w-full mt-5">Contact Us</a>
+          <a href="/contact" class="btn-primary-dark w-full mt-5">Contact Us</a>
         </div>
       </div>
     </header>
 
     <main id="main-content" class="flex-1">
 
-      <section class="bg-obsidian border-b border-border-dark py-20 md:py-28">
-        <div class="max-w-[1320px] mx-auto px-5 md:px-8">
+      <section class="bg-obsidian border-b border-border-dark min-h-[calc(100svh-72px)] flex items-center py-12 md:py-16">
+        <div class="max-w-[1320px] w-full mx-auto px-5 md:px-8">
           <div class="flex flex-col items-start gap-6 max-w-4xl">
-            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dark-secondary">Services</span>
             <h1 class="page-hero-title text-white text-balance">Dedicated engineering practices built for production systems.</h1>
-            <p class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-[58ch]">
+            <p class="text-lg text-gray-300 leading-relaxed max-w-[58ch]">
               Every discipline has its own architecture checklist, security review gate, and fixed-milestone delivery plan. Select a practice below to inspect full scope, process, and deliverables.
             </p>
             <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="/contact?purpose=Client%20Project" class="btn-primary">
+              <a href="/contact?purpose=Client%20Project" class="btn-primary-dark">
                 <span>Request a Scope Review</span>
                 <span class="arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -254,13 +248,12 @@
         </div>
       </section>
 
-      <!-- Structured Practice Directory -->
       <section id="practices" class="bg-white text-text-light border-b border-border-light py-20 md:py-24">
         <div class="max-w-[1320px] mx-auto px-5 md:px-8">
           <div class="border-t border-border-light">
             <article class="reveal py-10 border-b border-border-light grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div class="lg:col-span-4 flex flex-col gap-2">
-                <span class="font-mono text-xs text-brand tabular-nums">01 / APPLICATION ENGINEERING</span>
+                <span class="font-mono text-xs text-muted-light tabular-nums">01</span>
                 <h2 class="font-display font-bold text-2xl md:text-[28px] text-text-light leading-tight">Web & Java Development</h2>
               </div>
               <div class="lg:col-span-5 flex flex-col gap-4">
@@ -280,7 +273,7 @@
             </article>
             <article class="reveal py-10 border-b border-border-light grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div class="lg:col-span-4 flex flex-col gap-2">
-                <span class="font-mono text-xs text-brand tabular-nums">02 / SECURITY ASSURANCE</span>
+                <span class="font-mono text-xs text-muted-light tabular-nums">02</span>
                 <h2 class="font-display font-bold text-2xl md:text-[28px] text-text-light leading-tight">Cyber Security & VAPT</h2>
               </div>
               <div class="lg:col-span-5 flex flex-col gap-4">
@@ -300,7 +293,7 @@
             </article>
             <article class="reveal py-10 border-b border-border-light grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div class="lg:col-span-4 flex flex-col gap-2">
-                <span class="font-mono text-xs text-brand tabular-nums">03 / CLOUD & INFRASTRUCTURE</span>
+                <span class="font-mono text-xs text-muted-light tabular-nums">03</span>
                 <h2 class="font-display font-bold text-2xl md:text-[28px] text-text-light leading-tight">Cloud Computing & Migration</h2>
               </div>
               <div class="lg:col-span-5 flex flex-col gap-4">
@@ -320,7 +313,7 @@
             </article>
             <article class="reveal py-10 border-b border-border-light grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div class="lg:col-span-4 flex flex-col gap-2">
-                <span class="font-mono text-xs text-brand tabular-nums">04 / DATA INTELLIGENCE</span>
+                <span class="font-mono text-xs text-muted-light tabular-nums">04</span>
                 <h2 class="font-display font-bold text-2xl md:text-[28px] text-text-light leading-tight">Data Analytics & BI Reporting</h2>
               </div>
               <div class="lg:col-span-5 flex flex-col gap-4">
@@ -342,7 +335,6 @@
         </div>
       </section>
 
-      <!-- Delivery Lifecycle -->
       <section class="bg-surface-dark text-text-dark border-b border-border-dark py-20 md:py-24">
         <div class="max-w-[1320px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="reveal lg:col-span-6">
@@ -353,32 +345,31 @@
             >
           </div>
           <div class="reveal lg:col-span-6 flex flex-col gap-6">
-            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dark-secondary">Delivery Discipline</span>
             <h2 class="section-title text-white">How every client engagement moves from brief to launch.</h2>
             <div class="border-t border-border-dark divide-y divide-border-dark">
               <div class="py-4 flex gap-4 items-baseline">
-                <span class="font-mono text-xs text-dark-secondary shrink-0">01</span>
+                <span class="font-mono text-xs text-accent-dark shrink-0">01</span>
                 <div>
                   <h3 class="font-display font-bold text-base text-white">Scope &amp; Fixed Milestones</h3>
                   <p class="text-sm text-muted-dark mt-1">Clear functional specs, architecture notes, and agreed schedules before engineering starts.</p>
                 </div>
               </div>
               <div class="py-4 flex gap-4 items-baseline">
-                <span class="font-mono text-xs text-dark-secondary shrink-0">02</span>
+                <span class="font-mono text-xs text-accent-dark shrink-0">02</span>
                 <div>
                   <h3 class="font-display font-bold text-base text-white">Weekly Staging Reviews</h3>
                   <p class="text-sm text-muted-dark mt-1">Direct visibility into working software with senior peer code reviews on every pull request.</p>
                 </div>
               </div>
               <div class="py-4 flex gap-4 items-baseline">
-                <span class="font-mono text-xs text-dark-secondary shrink-0">03</span>
+                <span class="font-mono text-xs text-accent-dark shrink-0">03</span>
                 <div>
                   <h3 class="font-display font-bold text-base text-white">Security &amp; QA Gate</h3>
                   <p class="text-sm text-muted-dark mt-1">Pre-launch verification covering regression flows, permissions, and OWASP baseline checks.</p>
                 </div>
               </div>
               <div class="py-4 flex gap-4 items-baseline">
-                <span class="font-mono text-xs text-dark-secondary shrink-0">04</span>
+                <span class="font-mono text-xs text-accent-dark shrink-0">04</span>
                 <div>
                   <h3 class="font-display font-bold text-base text-white">Handover &amp; Support</h3>
                   <p class="text-sm text-muted-dark mt-1">Client-owned repositories, runbooks, and structured post-deployment operational support.</p>
@@ -389,14 +380,13 @@
         </div>
       </section>
 
-      <!-- CTA Band -->
       <section class="bg-white text-text-light py-16 md:py-20">
         <div class="reveal max-w-[1320px] mx-auto px-5 md:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex flex-col gap-2 max-w-xl">
             <h2 class="section-title text-text-light">Need a tailored technical proposal?</h2>
             <p class="text-base text-muted-light">Share your requirements with our Pune leads for a structured scope and delivery estimate.</p>
           </div>
-          <a href="/contact?purpose=Client%20Project" class="btn-primary shrink-0">
+          <a href="/contact?purpose=Client%20Project" class="btn-primary-light shrink-0">
             <span>Schedule a Consultation</span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -406,7 +396,7 @@
     </main>
 
     <!-- Shared Enterprise Footer -->
-    <footer class="bg-obsidian border-t border-border-dark text-text-dark">
+    <footer class="bg-[#090B0F] border-t border-border-dark text-text-dark">
       <div class="max-w-[1320px] mx-auto px-5 md:px-8 py-14 flex flex-col gap-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div class="md:col-span-4 flex flex-col gap-4">
@@ -415,7 +405,7 @@
               <span class="font-display font-bold text-base text-white">AB Infotech Solutions Pvt Ltd</span>
             </a>
             <p class="text-sm text-muted-dark leading-relaxed max-w-sm">
-              Office No. 1525, BramhaCorp Business Park, Next to F-Residences, New Kalyani Nagar, Wadgaon Sheri, Pune, Maharashtra – 411014
+              Office No. 1525, BramhaCorp Business Park, Next to F-Residences, New Kalyani Nagar, Wadgaon Sheri, Pune, Maharashtra - 411014
             </p>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               <a href="tel:+919545897754" class="text-gray-300 hover:text-white tabular-nums">+91 95458 97754</a>
@@ -425,16 +415,16 @@
           </div>
 
           <div class="md:col-span-3 flex flex-col gap-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-white mb-1">Services</span>
+            <span class="text-sm font-bold text-white mb-1">Services</span>
             <a href="/services/web-java-development" class="text-sm text-muted-dark hover:text-white transition-colors">Web & Java Development</a>
             <a href="/services/cyber-security-vapt" class="text-sm text-muted-dark hover:text-white transition-colors">Cyber Security & VAPT</a>
             <a href="/services/cloud-computing" class="text-sm text-muted-dark hover:text-white transition-colors">Cloud Computing & Migration</a>
             <a href="/services/data-analytics" class="text-sm text-muted-dark hover:text-white transition-colors">Data Analytics & BI Reporting</a>
-            <a href="/services" class="text-sm text-dark-secondary hover:text-white transition-colors">All Services</a>
+            <a href="/services" class="text-sm text-accent-dark hover:text-white transition-colors">All Services</a>
           </div>
 
           <div class="md:col-span-3 flex flex-col gap-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-white mb-1">Company</span>
+            <span class="text-sm font-bold text-white mb-1">Company</span>
             <a href="/industries" class="text-sm text-muted-dark hover:text-white transition-colors">Industries</a>
             <a href="/about" class="text-sm text-muted-dark hover:text-white transition-colors">About AB Infotech</a>
             <a href="/internships" class="text-sm text-muted-dark hover:text-white transition-colors">Internships</a>
@@ -443,7 +433,7 @@
           </div>
 
           <div class="md:col-span-2 flex flex-col gap-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-white mb-1">Connect</span>
+            <span class="text-sm font-bold text-white mb-1">Connect</span>
             <a href="https://www.linkedin.com/company/ab-infotech-solutions-pvt-ltd/home/" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-dark hover:text-white transition-colors">LinkedIn</a>
             <a href="https://www.instagram.com/ab_infotech_solutions_pvt_ltd" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-dark hover:text-white transition-colors">Instagram</a>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=BramhaCorp+Business+Park+Wadgaon+Sheri+New+Kalyani+Nagar+Pune+411014" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-dark hover:text-white transition-colors">Google Maps</a>
