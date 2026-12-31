@@ -24,9 +24,29 @@
     Cache-Control = "public, max-age=2592000"
 
 [[redirects]]
-  from = "/"
-  to = "/screens/home-desktop/Homepage.html"
-  status = 302
+  from = "/screens/home-desktop/Homepage.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/screens/services-desktop/Services.html"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/screens/internships-desktop/Internships.html"
+  to = "/internships"
+  status = 301
+
+[[redirects]]
+  from = "/screens/mou-desktop/CollegeMOUs.html"
+  to = "/college-mous"
+  status = 301
+
+[[redirects]]
+  from = "/screens/contact-desktop/Contact.html"
+  to = "/contact"
+  status = 301
 
 [[redirects]]
   from = "/*"

@@ -1,5 +1,7 @@
 {
-  "buildCommand": "npm run build && rm -rf dist && mkdir -p dist && cp -r index.html 404.html robots.txt sitemap.xml assets images screens dist/",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "npm run build && rm -rf dist && mkdir -p dist && cp -r index.html services.html internships.html college-mous.html contact.html 404.html robots.txt sitemap.xml assets images dist/",
   "outputDirectory": "dist",
   "headers": [
     {
@@ -22,6 +24,11 @@
     }
   ],
   "redirects": [
-    { "source": "/", "destination": "/screens/home-desktop/Homepage.html", "permanent": false }
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/screens/home-desktop/Homepage.html", "destination": "/", "permanent": true },
+    { "source": "/screens/services-desktop/Services.html", "destination": "/services", "permanent": true },
+    { "source": "/screens/internships-desktop/Internships.html", "destination": "/internships", "permanent": true },
+    { "source": "/screens/mou-desktop/CollegeMOUs.html", "destination": "/college-mous", "permanent": true },
+    { "source": "/screens/contact-desktop/Contact.html", "destination": "/contact", "permanent": true }
   ]
 }
